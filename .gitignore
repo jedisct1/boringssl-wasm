@@ -2,3 +2,4 @@
 .zig-cache
 zig-out
 generated
+zig-pkg

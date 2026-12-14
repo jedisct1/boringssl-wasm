@@ -26,7 +26,8 @@ fn isTestFile(name: []const u8) bool {
 
 fn addDir(b: *std.Build, alloc: mem.Allocator, io: Io, mod: *std.Build.Module, base: []const u8, freestanding_wasm: bool) !void {
     b.dependOnDirectoryContents(b.path(base));
-    var dir = try b.root.root_dir.handle.openDir(io, base, .{ .iterate = true });
+    const build_root = if (@hasField(std.Build, "root")) b.root else b.root();
+    var dir = try build_root.root_dir.handle.openDir(io, base, .{ .iterate = true });
     defer dir.close(io);
     var it = dir.iterate();
     while (try it.next(io)) |file| {
